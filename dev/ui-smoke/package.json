@@ -1,0 +1,1 @@
+{ "name": "reefwatch-ui-smoke", "private": true, "version": "1.0.0", "description": "Drives the real Yew/Stylist front end in a headless DOM (jsdom) against a running Reefwatch", "dependencies": { "jsdom": "^26.0.0" } }

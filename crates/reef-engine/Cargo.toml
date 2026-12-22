@@ -1,0 +1,28 @@
+[package]
+name = "reef-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Reefwatch detection engine on the aios kernel: rules, screening, graph typologies, cases, four-eyes governance, HTTP API."
+
+[features]
+default = []
+# PostgreSQL (SeaORM) storage, replica reads and Redis cache.
+postgres = ["reef-store/postgres"]
+# Kafka-protocol streaming: transaction ingest topic and event relay (requires a durable outbox, i.e. any file or PostgreSQL store).
+kafka = ["dep:reef-stream"]
+# S3-compatible object storage (RustFS): case evidence, case exports, audit archives.
+rustfs = ["dep:reef-blob"]
+
+[dependencies]
+reef-types = { path = "../reef-types" }
+reef-store = { path = "../reef-store" }
+reef-analytics = { path = "../reef-analytics" }
+reef-stream = { path = "../reef-stream", optional = true }
+reef-blob = { path = "../reef-blob", optional = true }
+aios = { path = "../../aios_v0.3" }
+nexgraph = { path = "../../aios_v0.3/vendor/nexgraph", default-features = false, features = ["spectral", "crypto"] }
+serde.workspace = true
+serde_json.workspace = true
+sha2 = "0.10"
+tiny_http = "0.12"

@@ -1,0 +1,33 @@
+[workspace]
+resolver = "2"
+members = ["crates/reef-types", "crates/reef-analytics", "crates/reef-store","crates/reef-blob","crates/reef-stream", "crates/reef-engine", "crates/reef-ui"]
+# Your aios platform stays untouched and outside the workspace; reef-engine depends on it by path.
+exclude = ["aios_v0.3"]
+
+[workspace.package]
+version = "0.7.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+rust-version = "1.85"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+
+# Smaller wasm for the UI crate when built with trunk --release.
+[profile.release.package.reef-ui]
+opt-level = "s"
+
+# The aios solver crates are numerically heavy; keep them optimised even in dev/test builds.
+[profile.dev.package.aios]
+opt-level = 3
+[profile.dev.package.hilbnet]
+opt-level = 3
+[profile.dev.package.nexgraph]
+opt-level = 3
+[profile.dev.package.nexcortex]
+opt-level = 3

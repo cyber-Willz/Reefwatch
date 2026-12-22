@@ -1,0 +1,5 @@
+[build]
+dist = "dist"
+# Reefwatch's API and the UI share one origin in production (reefwatch --ui-dir crates/reef-ui/dist).
+[[proxy]]
+backend = "http://127.0.0.1:8080/api/"

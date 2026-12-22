@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reefwatch watch desk</title>
+<style>
+:root{--bg:#eef4f3;--fg:#0c2b33;--panel:#fff;--line:#b9cfcc;--reef:#0b6e6a;--coral:#b8323f;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#07212a;--fg:#e2f0ee;--panel:#0d303a;--line:#2a5560;--reef:#56c7bd;--coral:#ff8a8f;color-scheme:dark}}
+body{margin:0;font:16px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+header,main{max-width:68rem;margin:auto;padding:1rem}h1{font:600 2rem Georgia,serif;margin:.2rem 0}h2{font:600 1.2rem Georgia,serif}
+input,button{font:inherit;padding:.5rem .7rem;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--fg)}
+button{cursor:pointer;border-color:var(--reef)}:focus-visible{outline:3px solid var(--reef)}
+section{background:var(--panel);border-top:3px solid var(--reef);padding:0 1rem 1rem;margin-bottom:1rem;overflow-x:auto}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.4rem;border-bottom:1px solid var(--line)}
+.bad{color:var(--coral);font-weight:600}#tide{display:flex;gap:2rem;flex-wrap:wrap}#tide b{display:block;font-size:2rem;font-weight:600}
+</style>
+<header><h1>Reefwatch watch desk</h1>
+<input id="token" type="password" placeholder="Access token" aria-label="Access token">
+<input id="actor" placeholder="Name (dev mode)" aria-label="Name for development mode">
+<button id="load">Show the desk</button> <a href="/">Open full console</a><p id="msg" role="status"></p></header>
+<main><section><h2>Today</h2><div id="tide">Sign in to see figures.</div></section>
+<section><h2>Case queue</h2><div id="cases"></div></section>
+<section><h2>Alerts</h2><div id="alerts"></div></section>
+<section><h2>Screen a name</h2><input id="name" aria-label="Name to screen"> <button id="screen">Screen name</button><div id="hits"></div></section>
+<section><h2>Sign-in security</h2><div id="sec">Officers and admins only.</div></section></main>
+<script src="/console.js"></script></html>

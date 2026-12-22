@@ -1,0 +1,11 @@
+[package]
+name = "reef-analytics"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Reefwatch behavioural analytics (loop, fan-out, graph cycles) as a library and an event-driven worker. No engine, storage or Kafka dependencies."
+
+[dependencies]
+reef-types = { path = "../reef-types" }
+serde.workspace = true
+serde_json.workspace = true

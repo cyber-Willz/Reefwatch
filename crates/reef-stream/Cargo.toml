@@ -1,0 +1,16 @@
+[package]
+name = "reef-stream"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Kafka-protocol streaming for Reefwatch: ingest consumer and outbox relay"
+
+[dependencies]
+reef-store = { path = "../reef-store" }
+reef-analytics = { path = "../reef-analytics" }
+reef-types = { path = "../reef-types" }
+rskafka = { version = "0.6", default-features = false }
+tokio = { version = "1", features = ["rt-multi-thread", "time", "sync", "macros"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+serde_json = "1"
+parking_lot = "0.12"

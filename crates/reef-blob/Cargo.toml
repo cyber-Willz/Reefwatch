@@ -1,0 +1,11 @@
+[package]
+name = "reef-blob"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "S3-compatible object storage (RustFS, MinIO, AWS S3) behind reef_store::Blobs"
+
+[dependencies]
+reef-store = { path = "../reef-store" }
+rust-s3 = { version = "0.39", default-features = false, features = ["tokio-rustls-tls", "fail-on-err"] }
+tokio = { version = "1", features = ["rt-multi-thread", "time"] }
